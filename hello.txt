@@ -1,1 +1,3 @@
-Hello Git!
+hello Git!
+Hello GitHub!
+Hello another Git
