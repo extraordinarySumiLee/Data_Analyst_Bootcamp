@@ -1,0 +1,16 @@
+cells:
+  - kind: 1
+    value: "# 둘째주"
+    languageId: markdown
+  - kind: 2
+    value: >
+      CREATE TABLE user_info (
+          id        VARCHAR2(32) PRIMARY KEY,
+          password  VARCHAR2(32) DEFAULT TO_CHAR(TRUNC(DBMS_RANDOM.VALUE(1, 100))),
+          name      CHAR(4)
+      );
+    languageId: oracle-sql
+  - kind: 2
+    value: |
+      SELECT username, account_status FROM dba_users WHERE username='SYSTEM';
+    languageId: oracle-sql

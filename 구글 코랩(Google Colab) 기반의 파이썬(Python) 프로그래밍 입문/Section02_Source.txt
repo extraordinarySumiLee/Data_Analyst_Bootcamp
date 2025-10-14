@@ -1,0 +1,297 @@
+#########################################################################################
+# 입문자 분들을 위해서 TXT 파일 형태로 강의에서 사용한 예제 코드를 제공합니다.
+# 코드는 동영상강의를 보면서 참고용으로만 활용하고, 직접 손타이핑 치면서 공부하는게 중요합니다.
+#########################################################################################
+
+# ● 예제1
+# 파이썬의 가장 기본적인 반복문 형태 - 문자열 반복
+print( "------------------------------------------------ 1" )
+for s in "파이썬프로그래머":
+    print( s ) # 개행처리가 되어져서 한 글자씩 세로로 출력
+
+print( "------------------------------------------------ 2" )
+cnt = 0
+for s in "파이썬프로그래머":
+    print( s, end="" )
+    cnt += 1
+    if cnt >= 3: break
+
+
+# ● 예제2
+# 리스트 만들기
+print( "----------------------------------------- 1" )
+animals = [ "Tiger", "Lion", "Elephant", "Alligator", "Eagle" ]
+for animal in animals:
+    print( animal )
+
+# 튜플 만들기
+print( "----------------------------------------- 2" )
+fruits = ( "바나나", "사과", "포토", "복숭아", "딸기" )
+for fruit in fruits:
+    print( fruit )
+
+
+# ● 예제3
+# 9명 학생의 몸무게가 입력된 리스트를 반복하면서 몸무게가 100Kg 이상인 학생은 비만으로 출력하시오?
+
+weightList = [ 80, 75, 100, 55, 120, 90, 110, 85, 130 ]
+
+# 반복
+# 예) 3번 학생 몸무게 => 100kg (비만이에요..ㅠ.ㅠ)
+cnt = 1
+for s in weightList:
+    if ( s >= 100 ):
+        str = "비만이에요..ㅠ.ㅠ"
+    else:
+        str = "비만 X"
+
+    print( "{}번 학생 몸무게 => {}kg ({})".format(cnt, s, str) )
+    cnt += 1
+
+
+# ● 예제4
+# 예제3 에서 사용한 몸무게 리스트의 평균과 총 몸무게를 구하여 출력하시오?
+
+weightList = [ 80, 75, 100, 55, 120, 90, 110, 85, 130 ]
+
+print( "-------------------------------------------------- 1" )
+total = sum( weightList )
+avg = total / len(weightList)
+print( "총합 => ", total )
+print( "평균 => ", avg )
+
+print( "-------------------------------------------------- 2" )
+total2 = 0
+
+for weight in weightList:
+    total2 += weight
+
+avg2 = total2 / len( weightList )
+print( "총합 => ", total2 )
+print( "평균 => ", avg2 )
+
+
+# ● 예제5
+print( "----------------------------------------- 1" )
+maxValue = max(weightList)
+minValue = min(weightList)
+print( "최댓값: ", maxValue )
+print( "최솟값: ", minValue )
+
+print( "----------------------------------------- 2" )
+maxValue = weightList[0]
+for weight in weightList:
+    if weight > maxValue:
+        maxValue = weight
+
+minValue = weightList[0]
+for weight in weightList:
+    if weight < minValue:
+        minValue = weight
+
+print( "최댓값: ", maxValue )
+print( "최솟값: ", minValue )
+
+
+# ● 예제6
+print( "----------------------------------------- 1" )
+for i in range( 1, 10, 1 ):
+    print( i )
+
+print( "----------------------------------------- 2" )
+for i in range( 1, 21, 3 ):
+    print( i, end="\n" )
+
+print( "----------------------------------------- 3" )
+for i in range( 100, 200, 10 ):
+    print( i )
+
+print( "----------------------------------------- 4" )
+for i in range( 10 ): # 이 10은 종료 숫자를 의미
+    print( i )
+
+print( "----------------------------------------- 5" )
+for i in range( 10, 0, -1 ):
+    print( i )
+
+print( "----------------------------------------- 6" )
+for i in range( 5, 10 ):
+    print( i )
+
+print( "----------------------------------------- 7" )
+# 1 ~ 10 까지 범위에서 홀수(또는 짝수)만 출력이 되도록 만들어보세요?
+for i in range( 1, 11, 2 ):
+    print( i )
+
+print( "----------------------------------------- 8" )
+# 1 ~ 30 까지 범위에서 3의 배수가 출력이 되도록 만들어보세요?
+for i in range( 3, 31, 3 ):
+    print( i )
+
+print( "----------------------------------------- 9" )
+# 50명 학생이 있는데 아래 결과처럼 줄을 세우고 싶다. 아래처럼 출력이 되도록 코드를 작성하려면?
+for i in range( 1, 51, 10 ):
+    print( f'{i}번 학생 뒤로 {i+1}번 부터 {i+9}번 까지 줄을 서주세요!' )
+
+
+# ● 예제7
+# (문제) 1 ~ 10 까지의 총합을 구하는 코드를 while 반복문 사용해서 작성해보시오?
+print( "------------------------------------------------- 1" )
+cnt = 0
+while ( cnt < 10 ):
+    cnt += 1
+    print( f'1 ~ 10 까지의 총합은? => {cnt}' ) # 10
+
+print( "------------------------------------------------- 2" )
+cnt = 0
+sum = 0
+while ( cnt < 10 ):
+    cnt += 1
+    sum += cnt
+    print( f'1 ~ {cnt} 까지의 총합은? => {sum}' ) # 55
+
+
+# ● 예제8
+# (문제) 1 ~ 100 까지의 총합을 구하는 코드를 for 반복문 사용해서 작성해보시오?
+print( "------------------------------------------------- 3" )
+sum = 0
+for i in range(1, 101):
+    sum += i
+print( f'1 ~ 100 까지의 총합은? => {sum}' )
+del sum
+
+print( "------------------------------------------------- 4" )
+a = range( 1, 101 )
+print( type(a) ) # class 'range'
+
+b = list( a )
+print( type(b) ) # class 'list'
+
+print( f'변수 a의 총합은? => {sum(a)}' ) # range 객체를 넣어줘도 총합이 구해짐
+print( f'변수 b의 총합은? => {sum(b)}' ) # 리스트로 변환한 list 객체를 넣어줘도 총합이 구해짐
+
+
+# ● 예제9
+# 이중 리스트 만들기
+doubleList = [ [10, 20], [30, 40], [50, 60] ]
+
+print( "----------------------------------------- 1" )
+for i in doubleList:  # 변수를 한 개만 쓰면 리스트내 작은 리스트를 가져옴
+    print( i )
+
+print( "----------------------------------------- 2" )
+for i, j in doubleList:  # 변수를 두 개 쓰면 리스트내 작은 리스트의 요소들을 각각 가져옴
+    print( i, j )
+
+print( "----------------------------------------- 3" )
+for i, j in doubleList:
+    print( i )
+    print( j )
+
+
+# ● 이중(2차원) 리스트와 반복문 실습1
+# 이중(2차원) 리스트 요소에 접근하기
+data = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+# 출력
+print( data )
+print( data[0][0] )
+print( data[1][1] )
+print( data[2][2] )
+
+# 값 할당
+data[2][2] = 900
+print( data )
+
+# 값 할당 --> 리스트로
+data[2][2] = [100, 200, 300]
+print( data )
+
+# 이중 리스트 길이 출력 --> len()
+print( len(data[0]) )
+
+# 맨 마지막 요소 출력하기
+print( data[ len(data)-1 ] )
+
+data[ len(data)-1 ] = ['A', 'B', 'C']
+print( data )
+
+
+# ● 이중(2차원) 리스트와 반복문 실습2
+data = [[1, 2],
+        [3, 4, 5],
+        [6],
+        [7, 8, 9],
+        [10],
+        [11, 12]]
+
+# 출력
+print( data )
+from pprint import pprint
+pprint( data, indent=1, width=20 )
+
+
+# ● for 반복문 사용하여 이중 리스트 출력하기
+data = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print( data )
+print()
+
+# for 반복문 출력(1)
+for i in data:
+    print( i )
+print()
+
+# for 반복문 출력(2)
+for i in data:
+    for j in i:
+        print( j, end=' ' )
+    print()
+
+
+# ● 이중(2차원) 리스트와 반복문 실습3
+# (문제) 아래의 이중 리스트를 for 반복문 사용하여 값을 출력해보시오?
+data = [[1, 2, 3], [4, 5, 6, 7], [8, 9], [10]]
+
+for i in range( len(data) ):
+    for j in range( len(data[i]) ):
+        print( data[i][j], end=' ' )
+    print()
+
+
+# ● 이중(2차원) 리스트와 반복문 실습4
+# while 반복문 사용하여 이중 리스트 출력하기
+data = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+
+# while 반복문 사용(1)
+k = 0
+while k < len(data):
+    a, b, c = data[k]
+    print( a, b, c )
+    k += 1
+print()
+
+# while 반복문 사용(2)
+i = 0
+while i < len(data):
+    j = 0
+    while j < len(data[i]):
+        print( data[i][j], end=' ' )
+        j = j + 1
+    print()
+    i += 1
+
+
+
+
+
+
+
+
+
+
+
+

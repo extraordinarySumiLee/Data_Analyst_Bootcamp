@@ -1,0 +1,254 @@
+#########################################################################################
+# 입문자 분들을 위해서 TXT 파일 형태로 강의에서 사용한 예제 코드를 제공합니다.
+# 코드는 동영상강의를 보면서 참고용으로만 활용하고, 직접 손타이핑 치면서 공부하는게 중요합니다.
+#########################################################################################
+
+# ● 리스트 예제1
+a1 = [ 1, 2, 3, 4, 5 ]
+a2 = [ 'a', 'b', 'c', 'd', 'e' ]
+a3 = [ 1, 'a', 2, 'b', 3, 'c' ]
+a4 = list()
+a5 = a1 + a2
+print( a1 )
+print( a2 )
+print( a3 )
+print( a4 )
+print( a5 )
+
+
+# ● 리스트 예제2
+b1 = [ 'a', 'b', 'c', 'd', 'e' ]
+
+# 요소 입력(추가)
+b1.append( 'f' )
+
+# 요소 출력
+print( b1 )
+
+# 요소 수정
+b1[5] = 'F'
+print( b1 )
+
+# 요소 삭제
+b1.remove('F') # 없는 요소 삭제 시 --> Error
+print( b1 )
+
+
+# ● 리스트 예제3
+c1 = [ 'Superman', 'Batman', 'Antman', 'Wonderwoman', 'Ironman' ]
+
+# [1] len()
+lastElement1 = c1[len(c1) - 1]
+print( lastElement1 )
+print( c1, '\n' )
+
+# [2] Slicing
+lastElement3 = c1[-1] # -2는 Wonderwoman 출력
+print( lastElement3 )
+print( c1, '\n' )
+
+# [3] pop()
+lastElement2 = c1.pop()
+print( lastElement2 )
+print( c1 )
+
+
+# ● 리스트 예제4 - 정렬(1)
+# 오름차순 정렬
+d1 = [ "Superman", "Batman", "Antman", "Wonderwoman", "Ironman" ]
+d1.sort()
+print( d1 )
+
+# 오름차순 정렬 --> sorted() 메서드 사용
+d2 = [ "Superman", "Batman", "Antman", "Wonderwoman", "Ironman" ]
+d2_copy = sorted( d2 )
+print( d2_copy )
+print( d2 )
+
+# 오름차순 정렬 --> sorted() 메서드 사용하지 않고 한다면?
+d3 = [ 'Superman', 'Batman', 'Antman', 'Wonderwoman', 'Ironman' ]
+d3_copy = d3[:]
+d3_copy.sort()
+print( d3_copy )
+print( d3 )
+
+
+# ● 리스트 예제5 - 정렬(2)
+# 내림차순 정렬
+e1 = [ 'Superman', 'Batman', 'Antman', 'Wonderwoman', 'Ironman' ]
+e1.sort( reverse=True )
+# print( e1 )
+
+# 내림차순 정렬 --> sorted()
+e2 = [ 'Superman', 'Batman', 'Antman', 'Wonderwoman', 'Ironman' ]
+e2_copy = sorted( e2, reverse=True )
+print( e2_copy )
+print( e2 ) # 원본
+
+
+# 이중(2차원) 리스트와 반복문 실습1
+# 이중(2차원) 리스트와 반복문 실습2
+# 이중(2차원) 리스트와 반복문 실습3
+# 이중(2차원) 리스트와 반복문 실습4
+# ↑ 이 4개 동영상강좌들의 실습 코드는 Section02.ipynb 파일에 작성되어 있습니다.
+
+
+# ● Tuple 예제
+# 리스트 생성
+hero = [ "Superman", "Batman", "Antman" ]
+hero.append( "Wonderwoman" )
+print( hero )
+print( type(hero) ) # <class 'list>
+print()
+
+# 튜플로 변환
+t = tuple(hero)
+print( t )
+print( type(t) ) # <class 'tuple'>
+# t.append( "Ironman" ) # Error
+print()
+
+
+# ● Set 예제
+# Set 만들기
+s1 = { 1, 2, 3, 4, 5, 6 }
+s2 = { 3, 5, 7, 9 }
+print( type(s1) ) # <class 'set'>
+print( type(s2) ) # <class 'set'>
+print()
+
+nums = [ 1, 2, 3, 3, 3, 3, 3, 3 ]
+print( nums )
+nums_new = set( nums )
+print( nums_new )
+print( type(nums_new) )
+print()
+
+# 합집합
+print( s1 | s2 )
+
+# 교집합
+print( s1 & s2 )
+
+# 차집합
+print( s1-s2 )
+
+# 대칭 차집합
+print( s1 ^ s2 )
+
+
+# ● 딕셔너리 예제1
+d1 = { 1:"Superman", 2:"Batman", 3:"Antman" }
+
+# 출력
+print( d1 )
+print( type(d1) ) # <class 'dict'>
+print()
+
+# 요소 추가
+# d1[3] = "Wonderwoman"
+d1[4] = "Wonderwoman"
+print( d1 )
+print()
+
+# 요소 삭제
+del d1[4]
+print( d1 )
+print()
+
+
+# ● 딕셔너리 예제2
+d1 = {
+    "school" : "학교",
+    "hospital" : "병원",
+    "book" : "책",
+    "superman" : "010-1234-5678"
+}
+
+# 키(key)를 이용해서 값(value) 출력하기
+print( d1["book"] )
+print( d1["superman"] )
+print()
+
+# 키(key)만 출력하고 싶다면?
+print( d1.keys() )
+print( type(d1.keys()) )
+print()
+
+# 값(value)만 출력하고 싶다면?
+print( d1.values() )
+print( type(d1.values()) )
+print()
+
+# 키만 뽑아서 이것을 리스트로 변환해서 사용하고 싶다면?
+mylist = list( d1.keys() )
+print( mylist )
+print( type(mylist) )
+print()
+
+# 값만 뽑아서 이것을 리스트로 변환해서 사용하고 싶다면?
+mylist2 = list( d1.values() )
+print( mylist2 )
+print( type(mylist2) )
+print()
+
+
+# ● 딕셔너리 예제3
+# 키(key)하고 값(value)을 함께 출력하고 싶다면?
+print( d1.items() )
+print( type(d1.items()) )
+print()
+
+# 반복문 사용해서 키만 출력하고 싶다면?
+for key in list(d1.keys()):
+    print( key )
+print()
+
+# 반복문 사용해서 값만 출력하고 싶다면?
+for value in d1.values():
+    print( value )
+print()
+
+# 반복문 사용해서 키와 값 모두 출력하고 싶다면?
+for item in d1.items():
+    print( item, type(item) )
+
+
+# ● 이름의 길이순으로 정렬하려면? (조금 어려움)
+f1 = [ 'Superman', 'Batman', 'Antman', 'Wonderwoman', 'Ironman' ]
+
+def sort_name_func(x):
+    return len(x)
+
+f1.sort( key=sort_name_func )
+print( f1 )
+
+
+# ● 이름의 길이순으로 정렬하려면? --> 람다식
+heroNames = [ 'Superman', 'Batman', 'Spiderman', 'Wonderwoman', 'Ironman' ]
+funSortName = lambda x: len(x)
+
+# heroNames.sort( key=funSortName )
+# print( heroNames )
+
+# heroNames.sort( key=funSortName, reverse=True )
+# print( heroNames )
+
+# 람다식
+heroNames.sort( key=lambda x: len(x) )
+print( heroNames )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
